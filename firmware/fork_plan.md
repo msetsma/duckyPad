@@ -25,7 +25,11 @@ Open, to settle first:
 
 ## 3. Version scheme
 
-Same as the Pro fork (owner decision 2026-12-10): keep upstream's major and minor and count fork builds in the patch number from 101 (`fw_version_patch` in `Src/main.c`). The first fork build is 3.0.101. It lies inside the Configurator's window for the 2020 (3.0.0 to 3.10.0).
+Same as the Pro fork ([msetsma/duckyPad-Pro `doc/fork_plan.md` §3](https://github.com/msetsma/duckyPad-Pro/blob/master/doc/fork_plan.md#3-version-scheme); owner decision 2026-12-10, revised the same day): the fork numbers its builds on its own and does not follow upstream's version; the first plan (the patch from 101) is dropped. The Configurator tells a fork build by the info reply's fork API byte (host byte 21, section 4), not by its version ([msetsma/duckyPad-Configurator#191](https://github.com/msetsma/duckyPad-Configurator/pull/191), B187).
+
+- Proposal: the fork's own version (`fw_version_*` in `Src/main.c`, three bytes, 0 to 255 each) starts at **1.0.0** with the first build that sets byte 21. Bump the patch for every build, the minor for a new capability bit, the major only with a new fork API version. Counted separately from the Pro fork.
+- **Order:** the own numbers start only in the build that sets byte 21 to 1. The Configurator checks a pad with byte 21 = 0 against the stock window (3.0.0 to 3.10.0), so a build without the marker must keep a version inside it.
+- The DfuSe file is named after the version as before: `duckypad_v1.0.0.dfu`.
 
 ## 4. Change 1: capability bits and a fork marker in the info reply
 
