@@ -18,7 +18,8 @@ This is fork `msetsma/duckyPad` of `dekuNukem/duckyPad`. It holds the 2020 firmw
 
 ## Version
 
-- Keep upstream's major.minor. Count fork builds in the patch from 101 (`fw_version_patch` in `firmware/evo/Src/main.c`): the first is 3.0.101. Never add a suffix. Same scheme as the Pro fork (owner decision 2026-12-10).
+- The fork numbers its own versions and does not follow upstream's (owner decision 2026-12-10, revised; `firmware/fork_plan.md` section 3). The first build that sets the fork API byte (host byte 21) is 1.0.0 (`fw_version_*` in `firmware/evo/Src/main.c`). Never add a suffix. Same scheme as the Pro fork, counted separately.
+- Bump the patch for every build, the minor for a new capability bit, the major only with a new fork API version. The Configurator tells a fork build by byte 21 (`fw_window.check_device`), not by its version. A build that leaves byte 21 at 0 must keep a version inside its window (3.0.0 to 3.10.0). Raising byte 21 needs a Configurator PR that raises `fw_window.FORK_API_MAX`.
 
 ## Contracts with other repos
 
